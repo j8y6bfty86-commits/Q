@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Que &mdash; Know how busy before you go</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --brand:#2563EB;--brand-light:#EFF6FF;--brand-mid:#BFDBFE;
+  --green:#16A34A;--green-light:#F0FDF4;--green-mid:#BBF7D0;
+  --amber:#D97706;--amber-light:#FFFBEB;--amber-mid:#FDE68A;
+  --red:#DC2626;--red-light:#FEF2F2;--red-mid:#FECACA;
+  --gray50:#F9FAFB;--gray100:#F3F4F6;--gray200:#E5E7EB;--gray300:#D1D5DB;
+  --gray400:#9CA3AF;--gray500:#6B7280;--gray700:#374151;--gray900:#111827;
+  --white:#ffffff;
+  --radius:12px;--radius-sm:8px;--radius-pill:100px;
+  --shadow-md:0 4px 12px rgba(0,0,0,0.08);
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--gray50);color:var(--gray900);font-size:15px;line-height:1.5}
+
+.app{max-width:720px;margin:0 auto;padding:0 16px 60px}
+
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 16px 16px;border-bottom:1px solid var(--gray200);background:var(--white);margin:0 -16px}
+.logo{font-weight:700;font-size:22px;color:var(--brand);letter-spacing:-0.5px;display:flex;align-items:center;gap:8px}
+.logo-sq{width:28px;height:28px;background:var(--brand);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:800}
+.live-chip{display:flex;align-items:center;gap:5px;background:var(--green-light);border:1px solid var(--green-mid);color:var(--green);font-size:12px;font-weight:600;padding:4px 10px;border-radius:var(--radius-pill)}
+.live-dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:blink 1.8s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+
+.hero{padding:28px 0 20px}
+.hero h1{font-size:26px;font-weight:700;letter-spacing:-0.5px;color:var(--gray900);margin-bottom:6px}
+.hero p{color:var(--gray500);font-size:15px;max-width:480px}
+
+.search-row{display:flex;gap:8px;margin:20px 0;flex-wrap:wrap}
+.search-wrap{flex:1;min-width:180px;position:relative}
+.search-wrap input{width:100%;border:1.5px solid var(--gray200);background:var(--white);border-radius:var(--radius-sm);padding:10px 12px 10px 36px;font-size:14px;color:var(--gray900);outline:none;transition:border-color 0.15s;font-family:inherit}
+.search-wrap input:focus{border-color:var(--brand)}
+.search-wrap input::placeholder{color:var(--gray400)}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--gray400);font-size:15px}
+.btn-primary{background:var(--brand);color:#fff;border:none;border-radius:var(--radius-sm);padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;font-family:inherit;transition:background 0.15s}
+.btn-primary:hover{background:#1D4ED8}
+.btn-outline{background:var(--white);color:var(--gray700);border:1.5px solid var(--gray200);border-radius:var(--radius-sm);padding:10px 16px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;font-family:inherit;transition:all 0.15s}
+.btn-outline:hover{border-color:var(--brand);color:var(--brand)}
+
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;margin-bottom:20px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{display:flex;align-items:center;gap:5px;padding:7px 14px;border-radius:var(--radius-pill);border:1.5px solid var(--gray200);background:var(--white);color:var(--gray500);font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;transition:all 0.15s;font-family:inherit}
+.tab:hover{border-color:var(--gray300);color:var(--gray700)}
+.tab.active{background:var(--brand-light);border-color:var(--brand-mid);color:var(--brand);font-weight:600}
+
+.controls-card{background:var(--white);border:1px solid var(--gray200);border-radius:var(--radius);padding:16px 18px;margin-bottom:20px}
+.ctrl-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ctrl-label{font-size:12px;font-weight:600;color:var(--gray500);letter-spacing:0.3px;text-transform:uppercase;min-width:30px}
+.day-pills{display:flex;gap:4px;flex-wrap:wrap}
+.day-pill{padding:5px 11px;border-radius:var(--radius-pill);border:1.5px solid var(--gray200);background:var(--white);color:var(--gray500);font-size:12px;font-weight:500;cursor:pointer;transition:all 0.15s;font-family:inherit}
+.day-pill:hover{border-color:var(--gray300);color:var(--gray700)}
+.day-pill.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.ctrl-divider{width:1px;height:28px;background:var(--gray200);flex-shrink:0}
+.time-wrap{display:flex;align-items:center;gap:10px;flex:1;min-width:150px}
+.time-wrap input[type=range]{flex:1;accent-color:var(--brand);cursor:pointer}
+.time-val{font-size:14px;font-weight:600;color:var(--brand);min-width:64px;background:var(--brand-light);padding:4px 10px;border-radius:var(--radius-sm);text-align:center}
+
+.section-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.section-hd h2{font-size:16px;font-weight:700;color:var(--gray900)}
+.section-hd span{font-size:13px;color:var(--gray400)}
+
+.venue-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-bottom:28px}
+.vcard{background:var(--white);border:1.5px solid var(--gray200);border-radius:var(--radius);padding:16px 18px;cursor:pointer;transition:all 0.18s}
+.vcard:hover{border-color:var(--brand-mid);box-shadow:var(--shadow-md)}
+.vcard.selected{border-color:var(--brand);background:var(--brand-light)}
+.vcard-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.vcard-icon{width:40px;height:40px;border-radius:10px;background:var(--gray100);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.vcard-info{flex:1;padding:0 10px}
+.vcard-name{font-weight:700;font-size:15px;color:var(--gray900);margin-bottom:2px}
+.vcard-type{font-size:12px;color:var(--gray400);text-transform:uppercase;letter-spacing:0.3px}
+.status-badge{border-radius:var(--radius-pill);padding:4px 10px;font-size:12px;font-weight:600;flex-shrink:0}
+.s-quiet{background:var(--green-light);color:var(--green)}
+.s-mod{background:var(--amber-light);color:var(--amber)}
+.s-busy{background:var(--red-light);color:var(--red)}
+
+.bar-area{margin:10px 0 6px}
+.bar-labels{display:flex;justify-content:space-between;font-size:12px;color:var(--gray400);margin-bottom:4px}
+.bar-track{height:7px;background:var(--gray100);border-radius:100px;overflow:hidden}
+.bar-fill{height:100%;border-radius:100px;transition:width 0.5s cubic-bezier(0.34,1.2,0.64,1)}
+.b-green{background:var(--green)}
+.b-amber{background:var(--amber)}
+.b-red{background:var(--red)}
+
+.vcard-footer{display:flex;gap:14px;font-size:12px;color:var(--gray400);margin-top:10px}
+
+.detail-card{background:var(--white);border:1.5px solid var(--brand-mid);border-radius:var(--radius);padding:22px 24px;margin-bottom:24px;animation:popIn 0.25s ease}
+@keyframes popIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.detail-top{display:flex;gap:16px;align-items:flex-start;margin-bottom:20px;flex-wrap:wrap}
+.detail-icon{width:56px;height:56px;background:var(--gray100);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.detail-title{font-size:20px;font-weight:700;margin-bottom:3px}
+.detail-sub{font-size:13px;color:var(--gray400);margin-bottom:6px}
+.detail-tip{font-size:13px;color:var(--brand);font-weight:500}
+.detail-pct-num{font-size:40px;font-weight:700;line-height:1}
+.detail-pct-label{font-size:13px;color:var(--gray400);margin-top:2px;text-align:right}
+
+.chart-title{font-size:12px;font-weight:600;color:var(--gray400);letter-spacing:0.3px;text-transform:uppercase;margin-bottom:10px}
+.hchart{display:flex;align-items:flex-end;gap:3px;height:100px}
+.hbar-col{flex:1;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.hbar{width:100%;border-radius:4px 4px 0 0;min-height:3px;transition:opacity 0.2s}
+.hbar-col:hover .hbar{opacity:0.75}
+.hbar-col.now .hbar{outline:2px solid var(--brand);outline-offset:1px}
+.hlabels{display:flex;gap:3px;margin-top:4px}
+.hlabel{flex:1;text-align:center;font-size:9px;color:var(--gray300)}
+
+.stats-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stat-mini{background:var(--gray50);border-radius:var(--radius-sm);padding:12px 14px;border:1px solid var(--gray200)}
+.stat-mini-label{font-size:11px;color:var(--gray400);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:5px;font-weight:600}
+.stat-mini-val{font-size:20px;font-weight:700}
+.v-green{color:var(--green)}.v-amber{color:var(--amber)}.v-red{color:var(--red)}.v-brand{color:var(--brand)}
+
+.alert-box{background:var(--white);border:1.5px solid var(--brand-mid);border-radius:var(--radius);padding:16px 18px;margin-bottom:24px;display:flex;gap:14px;align-items:flex-start}
+.alert-title{font-weight:700;font-size:14px;color:var(--gray900);margin-bottom:4px}
+.alert-body{font-size:13px;color:var(--gray500);line-height:1.55}
+.route-tag{display:inline-block;background:var(--brand-light);color:var(--brand);border-radius:4px;padding:1px 7px;font-size:11px;font-weight:700;margin-right:3px}
+.route-avoid{background:var(--red-light);color:var(--red)}
+
+.pred-strip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:28px}
+.pred-strip::-webkit-scrollbar{display:none}
+.pred-item{min-width:80px;background:var(--white);border:1.5px solid var(--gray200);border-radius:var(--radius-sm);padding:12px 10px;text-align:center;flex-shrink:0}
+.pred-time{font-size:11px;color:var(--gray400);margin-bottom:5px;font-weight:500}
+.pred-pct{font-size:16px;font-weight:700}
+.pred-bar{height:4px;border-radius:100px;margin-top:7px}
+
+.footer{text-align:center;color:var(--gray300);font-size:12px;padding-top:16px;border-top:1px solid var(--gray200)}
+.footer b{color:var(--brand);font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <nav>
+    <div class="logo">
+      <div class="logo-sq">Q</div>
+      Que
+    </div>
+    <div class="live-chip"><div class="live-dot"></div> Live &mdash; Waterbury, CT</div>
+  </nav>
+
+  <div class="hero">
+    <h1>Know how busy before you go</h1>
+    <p>Real-time crowd predictions for restaurants, nightlife, entertainment, shopping, and transit near you.</p>
+  </div>
+
+  <div class="search-row">
+    <div class="search-wrap">
+      <span class="search-icon">&#128269;</span>
+      <input type="text" id="searchInput" placeholder="Search a venue, restaurant, or mall..." oninput="renderVenues()">
+    </div>
+    <button class="btn-primary" onclick="refreshData()">Update</button>
+    <button class="btn-outline" onclick="toggleRoute()">Map &amp; Routes</button>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="setTab(this,'all')">All venues</div>
+    <div class="tab" onclick="setTab(this,'restaurant')">Restaurants</div>
+    <div class="tab" onclick="setTab(this,'nightclub')">Nightlife</div>
+    <div class="tab" onclick="setTab(this,'entertainment')">Entertainment</div>
+    <div class="tab" onclick="setTab(this,'shopping')">Shopping</div>
+    <div class="tab" onclick="setTab(this,'transit')">Transit</div>
+  </div>
+
+  <div class="controls-card">
+    <div class="ctrl-row">
+      <span class="ctrl-label">Day</span>
+      <div class="day-pills">
+        <div class="day-pill" onclick="setDay(this,0)">Sun</div>
+        <div class="day-pill" onclick="setDay(this,1)">Mon</div>
+        <div class="day-pill" onclick="setDay(this,2)">Tue</div>
+        <div class="day-pill" onclick="setDay(this,3)">Wed</div>
+        <div class="day-pill active" onclick="setDay(this,4)">Thu</div>
+        <div class="day-pill" onclick="setDay(this,5)">Fri</div>
+        <div class="day-pill" onclick="setDay(this,6)">Sat</div>
+      </div>
+      <div class="ctrl-divider"></div>
+      <span class="ctrl-label">Time</span>
+      <div class="time-wrap">
+        <input type="range" min="0" max="23" value="12" step="1" id="timeSlider" oninput="updateTime(this.value)">
+        <div class="time-val" id="timeDisplay">12:00 PM</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert-box" id="routeAlert" style="display:none">
+    <div style="font-size:22px;flex-shrink:0">&#128205;</div>
+    <div>
+      <div class="alert-title">Smart route suggestion</div>
+      <div class="alert-body" id="routeAlertBody"></div>
+    </div>
+  </div>
+
+  <div class="detail-card" id="detailPanel" style="display:none"></div>
+
+  <div class="section-hd">
+    <h2>Venues near you</h2>
+    <span id="venueCount"></span>
+  </div>
+  <div class="venue-grid" id="venueGrid"></div>
+
+  <div class="section-hd">
+    <h2>Crowd forecast &mdash; next 10 hours</h2>
+  </div>
+  <div class="pred-strip" id="predStrip"></div>
+
+  <div class="footer">Powered by <b>Que Intelligence</b> &mdash; Updates every 5 min &mdash; Data is illustrative</div>
+</div>
+
+<script>
+var venues=[
+  {id:1,name:"Olive & Vine",type:"Restaurant",icon:"&#127837;",address:"85 Bank St",wait:"~12 min",category:"restaurant",tip:"Quieter after 2 PM on weekdays"},
+  {id:2,name:"The Exchange Bar",type:"Nightclub",icon:"&#127926;",address:"217 Meriden Rd",wait:"~5 min",category:"nightclub",tip:"Peak hours 11 PM to 2 AM Fri & Sat"},
+  {id:3,name:"Brass City Cineplex",type:"Entertainment",icon:"&#127902;",address:"495 Reidville Dr",wait:"~20 min",category:"entertainment",tip:"Matinees have 60% fewer crowds"},
+  {id:4,name:"Naugatuck Valley Mall",type:"Shopping",icon:"&#128717;",address:"300 Westfield Dr",wait:"~8 min",category:"shopping",tip:"Least busy Tue and Wed mornings"},
+  {id:5,name:"CT Transit Hub",type:"Transit",icon:"&#128652;",address:"West Main St",wait:"~3 min",category:"transit",tip:"Rush hour 7-9 AM and 4:30-6:30 PM"},
+  {id:6,name:"Rooftop Social",type:"Nightclub",icon:"&#127885;",address:"55 Grand St",wait:"~30 min",category:"nightclub",tip:"Arrive before 9 PM to skip queues"},
+  {id:7,name:"Mezon Latino",type:"Restaurant",icon:"&#127858;",address:"102 Freight St",wait:"~18 min",category:"restaurant",tip:"Lunch 11 AM to 1 PM is always packed"},
+  {id:8,name:"Palace Theater",type:"Entertainment",icon:"&#127914;",address:"100 East Main St",wait:"~10 min",category:"entertainment",tip:"Check schedule for show nights"},
+  {id:9,name:"Home Depot",type:"Shopping",icon:"&#128296;",address:"1225 Wolcott St",wait:"~5 min",category:"shopping",tip:"Saturday mornings are busiest"},
+  {id:10,name:"Timezone Arcade",type:"Entertainment",icon:"&#127918;",address:"78 Scovill St",wait:"~2 min",category:"entertainment",tip:"After-school hours 3-6 PM are peak"},
+  {id:11,name:"Rosa's Diner",type:"Restaurant",icon:"&#9749;",address:"44 Leavenworth St",wait:"~6 min",category:"restaurant",tip:"Quiet midday, busy 7-9 AM"},
+  {id:12,name:"Pulse Fitness",type:"Entertainment",icon:"&#127943;",address:"330 Chase Ave",wait:"~4 min",category:"entertainment",tip:"Quietest 10 AM to 12 PM"},
+];
+
+var curves={
+  restaurant:[5,3,2,2,3,5,10,35,50,45,40,70,90,65,40,30,55,80,85,70,45,25,12,7],
+  nightclub:[20,40,55,35,10,5,3,2,2,2,3,5,5,5,5,8,12,20,40,60,75,82,95,80],
+  entertainment:[5,3,2,2,2,3,5,10,20,35,55,60,70,75,80,85,90,80,65,50,35,20,12,7],
+  shopping:[2,1,1,1,1,2,5,15,30,50,65,70,75,70,65,60,55,50,40,25,15,8,4,2],
+  transit:[5,3,2,2,3,10,35,80,90,60,40,35,40,35,30,35,50,80,85,55,35,20,12,7],
+};
+
+var currentHour=12,currentDay=4,currentCategory='all',selectedVenue=null;
+window._bc={};
+
+function getBusy(v,h,d){
+  var k=v.id+'_'+h+'_'+d;
+  if(window._bc[k]===undefined){
+    var c=curves[v.category]||curves.restaurant;
+    var noise=(Math.random()-0.5)*6;
+    window._bc[k]=Math.min(100,Math.max(2,Math.round(c[h]+noise)));
+  }
+  return window._bc[k];
+}
+
+function statusInfo(b){
+  if(b<35)return{label:'Not busy',cls:'s-quiet',barcls:'b-green',vcls:'v-green',color:'#16A34A'};
+  if(b<65)return{label:'Moderate',cls:'s-mod',barcls:'b-amber',vcls:'v-amber',color:'#D97706'};
+  return{label:'Very busy',cls:'s-busy',barcls:'b-red',vcls:'v-red',color:'#DC2626'};
+}
+
+function fmtHour(h){if(h===0)return'12 AM';if(h<12)return h+' AM';if(h===12)return'12 PM';return(h-12)+' PM';}
+function fmtTime(h){var ap=h<12?'AM':'PM';var hr=h%12||12;return hr+':00 '+ap;}
+
+function updateTime(v){
+  currentHour=parseInt(v);
+  document.getElementById('timeDisplay').textContent=fmtTime(currentHour);
+  window._bc={};
+  renderVenues();
+  if(selectedVenue)showDetail(selectedVenue);
+  renderPred();
+}
+
+function setDay(el,d){
+  document.querySelectorAll('.day-pill').forEach(function(p){p.classList.remove('active');});
+  el.classList.add('active');
+  currentDay=d;
+  window._bc={};
+  renderVenues();
+  if(selectedVenue)showDetail(selectedVenue);
+  renderPred();
+}
+
+function setTab(el,cat){
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  el.classList.add('active');
+  currentCategory=cat;
+  selectedVenue=null;
+  document.getElementById('detailPanel').style.display='none';
+  renderVenues();
+}
+
+function getFiltered(){
+  var q=document.getElementById('searchInput').value.toLowerCase();
+  return venues.filter(function(v){
+    var catOk=currentCategory==='all'||v.category===currentCategory;
+    var qOk=!q||v.name.toLowerCase().includes(q)||v.type.toLowerCase().includes(q)||v.address.toLowerCase().includes(q);
+    return catOk&&qOk;
+  });
+}
+
+function renderVenues(){
+  var grid=document.getElementById('venueGrid');
+  var list=getFiltered();
+  document.getElementById('venueCount').textContent=list.length+' venues';
+  grid.innerHTML=list.map(function(v){
+    var b=getBusy(v,currentHour,currentDay);
+    var s=statusInfo(b);
+    var sel=selectedVenue&&selectedVenue.id===v.id;
+    var idx=venues.indexOf(v);
+    return '<div class="vcard'+(sel?' selected':'')+'" onclick="showDetail(venues['+idx+'])">'
+      +'<div class="vcard-top">'
+      +'<div class="vcard-icon">'+v.icon+'</div>'
+      +'<div class="vcard-info"><div class="vcard-name">'+v.name+'</div><div class="vcard-type">'+v.type+'</div></div>'
+      +'<span class="status-badge '+s.cls+'">'+s.label+'</span>'
+      +'</div>'
+      +'<div class="bar-area">'
+      +'<div class="bar-labels"><span>How busy now</span><span style="font-weight:600;color:'+s.color+'">'+b+'%</span></div>'
+      +'<div class="bar-track"><div class="bar-fill '+s.barcls+'" style="width:'+b+'%"></div></div>'
+      +'</div>'
+      +'<div class="vcard-footer">'
+      +'<span>&#9201; '+v.wait+' wait</span>'
+      +'<span>&#128205; '+v.address+'</span>'
+      +'</div>'
+      +'</div>';
+  }).join('');
+}
+
+function showDetail(v){
+  selectedVenue=v;
+  renderVenues();
+  var panel=document.getElementById('detailPanel');
+  var data=[];
+  for(var i=0;i<24;i++)data.push(getBusy(v,i,currentDay));
+  var maxB=Math.max.apply(null,data);
+  var curB=getBusy(v,currentHour,currentDay);
+  var s=statusInfo(curB);
+  var bestH=data.indexOf(Math.min.apply(null,data));
+  var peakH=data.indexOf(Math.max.apply(null,data));
+  var bars=data.map(function(b,i){
+    var pct=Math.round((b/maxB)*100);
+    var col=statusInfo(b).color;
+    var isnow=i===currentHour;
+    return '<div class="hbar-col'+(isnow?' now':'')+'" title="'+fmtHour(i)+': '+b+'%">'
+      +'<div class="hbar" style="height:'+Math.max(pct,3)+'%;background:'+col+';opacity:'+(isnow?1:0.45)+'"></div>'
+      +'</div>';
+  }).join('');
+  var hlabels=data.map(function(_,i){
+    return '<div class="hlabel">'+(i%6===0?fmtHour(i):'')+'</div>';
+  }).join('');
+  var days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  panel.style.display='block';
+  panel.innerHTML=
+    '<div class="detail-top">'
+    +'<div class="detail-icon">'+v.icon+'</div>'
+    +'<div style="flex:1">'
+    +'<div class="detail-title">'+v.name+'</div>'
+    +'<div class="detail-sub">'+v.type+' &mdash; '+v.address+'</div>'
+    +'<div class="detail-tip">Tip: '+v.tip+'</div>'
+    +'</div>'
+    +'<div style="text-align:right">'
+    +'<div class="detail-pct-num '+s.vcls+'">'+curB+'%</div>'
+    +'<div class="detail-pct-label">'+s.label+' &mdash; '+fmtTime(currentHour)+'</div>'
+    +'</div>'
+    +'</div>'
+    +'<div class="chart-title">Hourly occupancy &mdash; '+days[currentDay]+'</div>'
+    +'<div class="hchart">'+bars+'</div>'
+    +'<div class="hlabels">'+hlabels+'</div>'
+    +'<div class="stats-3">'
+    +'<div class="stat-mini"><div class="stat-mini-label">Right now</div><div class="stat-mini-val '+s.vcls+'">'+curB+'%</div></div>'
+    +'<div class="stat-mini"><div class="stat-mini-label">Best time</div><div class="stat-mini-val v-green">'+fmtHour(bestH)+'</div></div>'
+    +'<div class="stat-mini"><div class="stat-mini-label">Peak time</div><div class="stat-mini-val v-amber">'+fmtHour(peakH)+'</div></div>'
+    +'</div>';
+  panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function renderPred(){
+  var strip=document.getElementById('predStrip');
+  var sv=venues.slice(0,5);
+  var html='';
+  for(var i=0;i<10;i++){
+    var h=(currentHour+i)%24;
+    var b=getBusy(sv[i%5],h,currentDay);
+    var s=statusInfo(b);
+    html+='<div class="pred-item">'
+      +'<div class="pred-time">'+fmtTime(h)+'</div>'
+      +'<div class="pred-pct '+s.vcls+'">'+b+'%</div>'
+      +'<div class="pred-bar '+s.barcls+'" style="width:'+b+'%"></div>'
+      +'</div>';
+  }
+  strip.innerHTML=html;
+}
+
+function toggleRoute(){
+  var box=document.getElementById('routeAlert');
+  var body=document.getElementById('routeAlertBody');
+  if(box.style.display!=='none'){box.style.display='none';return;}
+  var h=currentHour;
+  var msg='';
+  if(h>=7&&h<=9){
+    msg='<span class="route-tag route-avoid">Avoid</span> West Main St has heavy congestion during morning rush. Try <strong>Willow St to Meadow St</strong> to save about 11 min.<br><br><span class="route-tag">Take</span> Route 84 East via Exit 17 is flowing freely right now.';
+  } else if(h>=16&&h<=18){
+    msg='<span class="route-tag route-avoid">Avoid</span> I-84 West near Exit 22 &mdash; backed up 2.4 miles, about 18 min delay.<br><br><span class="route-tag">Take</span> Chase Ave to Hamilton Ave for a smoother commute home.';
+  } else if(h>=22||h<=2){
+    msg='<span class="route-tag route-avoid">Heads up</span> Downtown nightlife spots are near capacity. Grand St parking is full.<br><br><span class="route-tag">Take</span> Freight St garage has 40+ open spots available now.';
+  } else {
+    msg='<span class="route-tag">All clear</span> Traffic is moving well on all major routes. No delays predicted for the next 90 minutes &mdash; great time to travel!';
+  }
+  body.innerHTML=msg;
+  box.style.display='flex';
+}
+
+function refreshData(){
+  window._bc={};
+  renderVenues();
+  if(selectedVenue)showDetail(selectedVenue);
+  renderPred();
+  var btn=document.querySelector('.btn-primary');
+  var orig=btn.textContent;
+  btn.textContent='Updated!';
+  setTimeout(function(){btn.textContent=orig;},1400);
+}
+
+renderVenues();
+renderPred();
+</script>
+</body>
+</html>
